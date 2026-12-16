@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Krillion — Notes Trivia</title><link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<main class="shell">
+<header><div><p class="eyebrow">NOTES-POWERED TRIVIA</p><h1>KRILLION<span>™</span></h1></div><div class="pill">30 SEC / QUESTION</div></header>
+<section id="setup" class="panel">
+<h2>Build your round</h2>
+<p>Upload your class notes. Krillion AI will turn them into short-answer trivia questions.</p>
+<label class="filebox"> <span>Choose notes file</span><input id="file" type="file" accept=".txt,.md,.csv,.pdf,.docx"></label>
+<p class="muted" id="filename">Supported: TXT, Markdown, CSV, PDF, DOCX · 8 MB max</p>
+<div class="settings"><label>Questions<select id="count"><option>5</option><option selected>10</option><option>15</option><option>20</option><option>25</option></select></label><div><label>Answer style</label><div class="fixed">Type it yourself · No choices</div></div></div>
+<button id="generate">GENERATE WITH AI</button><p id="setupError" class="error" role="status"></p>
+<div class="rarities"><h3>Rarity points</h3><div class="rarity-grid" id="rarityGrid"></div></div>
+</section>
+<section id="loading" class="panel hidden"><div class="spinner"></div><h2>Krillion is studying your notes…</h2><p class="muted">Creating questions and assigning rarities.</p></section>
+<section id="game" class="panel hidden">
+<div class="topline"><span id="qProgress">QUESTION 1 / 10</span><strong>SCORE <b id="score">0</b></strong></div>
+<div class="progress"><div id="progressBar"></div></div>
+<div class="timerrow"><span>TIME LEFT</span><strong id="timer">30</strong></div><div class="timerbar"><div id="timerBar"></div></div>
+<div class="rarity-tag" id="rarityTag">SCHOOLER · 30 PTS</div>
+<h2 id="question">Question goes here</h2>
+<form id="answerForm"><input id="answer" autocomplete="off" placeholder="Type your answer…" aria-label="Your answer"><button id="submit" type="submit">SUBMIT</button></form>
+<p class="muted tiny">Your answer won't be revealed until the round ends.</p><p id="gameError" class="error"></p>
+</section>
+<section id="results" class="panel hidden">
+<p class="eyebrow">ROUND COMPLETE</p><h2>Your Krillion score</h2><div class="bigscore" id="finalScore">0</div><p id="summary" class="muted"></p>
+<h3>Answer reveal</h3><div id="review"></div>
+<button id="again">PLAY ANOTHER ROUND</button>
+</section>
+<footer>KRILLION · Turn your notes into a challenge.</footer>
+</main>
+<script src="/static/game.js"></script>
+</body></html>
